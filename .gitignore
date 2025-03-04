@@ -10,3 +10,7 @@ main.pdf
 *.snm
 texput.fls
 _minted-main
+*.bbl
+*.run.xml
+*.bcf
+*.blg

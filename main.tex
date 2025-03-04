@@ -1,6 +1,10 @@
 \documentclass{beamer}
 
 \usepackage{minted}
+\usepackage[style=authoryear]{biblatex}
+
+\addbibresource{main.bib}
+\nocite{*}
 
 \usetheme{Madrid}
 
@@ -115,8 +119,11 @@ $
 
 \section{From vulnerability to exploit \\ \small{Bash can run commands, so what?}}
 
-\begin{frame}
+\section*{References}
 
+\begin{frame}
+\frametitle{References}
+\printbibliography
 \end{frame}
 
 \end{document}
