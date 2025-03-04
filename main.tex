@@ -35,8 +35,9 @@
 \column{0.3\textwidth}
 Environment variable:
 \begin{minted}{bash}
-$ export foo='Hello!'
-$ bash -c 'echo $foo'
+> export foo='Hello!'
+> bash
+$ echo $foo
 Hello!
 \end{minted}
 
@@ -47,6 +48,7 @@ Function definition:
 $ foo () { echo Hello! }
 $ foo
 Hello!
+
 \end{minted}
 \end{columns}
 
@@ -58,8 +60,9 @@ Hello!
 Function definition in an environment \\
 variable imported by bash:
 \begin{minted}{bash}
-$ export foo='() { echo Hello! ; }'
-$ bash -c foo
+> export foo='() { echo Hello! ; }'
+> bash
+$ foo
 Hello!
 \end{minted}
 \end{columns}
@@ -69,8 +72,7 @@ Hello!
 \end{frame}
 
 \begin{frame}[fragile]
-\ \\
-\ \\
+\frametitle{Faulty implementation}
 \begin{center}
 \begin{onlyenv}<1>
 \mintinline{bash}{foo='() { echo Hello! ; }'}
@@ -84,21 +86,25 @@ $\quad\to\quad$
 
 \pause \pause
 \ \\
-``The code is very simple, it just replaces the = with a space in the environment entry and interprets it.'' - Stéphane Chazelas
+\emph{``The code is very simple, it just replaces the = with a space in the environment entry and interprets it.''} --Stéphane Chazelas
 
 \pause
 \ 
+\begin{columns}
+\column{0.8\textwidth}
 \begingroup
 \catcode`\?=\active
 \def?#1?{\pause}
 \begin{minted}[escapeinside=||]{bash}
-$ export foo='() { echo Hello! ; }; echo Oh no!'
-$ bash -c ''
-|? ?|Oh no!
+> export foo='() { echo Hello! ; }; echo Oh no!'
+|? ?|> bash
+Oh no!
+$
 \end{minted}
 \endgroup
+\end{columns}
 
-\ 
+\pause
 \begin{center}
 \begin{tabular}{rl}
 2014-09-12: &CVE-2014-6271 is discovered, \\
