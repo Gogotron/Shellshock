@@ -1,0 +1,116 @@
+\documentclass{beamer}
+
+\usepackage{minted}
+
+\usetheme{Madrid}
+
+\title{Shellshock}
+\subtitle{RCE through Bash}
+\author{Iñigo Diaz Iribarnegaray}
+\date{}
+\titlegraphic{\includegraphics[width=.2\textwidth]{logo.pdf}}
+
+\AtBeginSection[]{
+  \begin{frame}
+  \vfill
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center,shadow=true,rounded=true]{title}
+    \usebeamerfont{title}\insertsectionhead\par
+  \end{beamercolorbox}
+  \vfill
+  \end{frame}
+}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\section{Bash \\ \small{Basic functionality}}
+
+\begin{frame}[fragile]
+\frametitle{Importing functions through environment variables}
+
+\pause
+\begin{columns}
+\column{0.3\textwidth}
+Environment variable:
+\begin{minted}{bash}
+$ export foo='Hello!'
+$ bash -c 'echo $foo'
+Hello!
+\end{minted}
+
+\pause
+\column{0.4\textwidth}
+Function definition:
+\begin{minted}{bash}
+$ foo () { echo Hello! }
+$ foo
+Hello!
+\end{minted}
+\end{columns}
+
+\pause
+\ \\
+\ \\
+\begin{columns}
+\column{0.6\textwidth}
+Function definition in an environment \\
+variable imported by bash:
+\begin{minted}{bash}
+$ export foo='() { echo Hello! ; }'
+$ bash -c foo
+Hello!
+\end{minted}
+\end{columns}
+\begin{center}
+1989-08-05: Functionality added to Bash 1.03
+\end{center}
+\end{frame}
+
+\begin{frame}[fragile]
+\ \\
+\ \\
+\begin{center}
+\begin{onlyenv}<1>
+\mintinline{bash}{foo='() { echo Hello! ; }'}
+\end{onlyenv}
+\begin{onlyenv}<2- >
+\mintinline{bash}{foo='() { echo Hello! ; }'}
+$\quad\to\quad$
+\mintinline{bash}{foo () { echo Hello! ; }}
+\end{onlyenv}
+\end{center}
+
+\pause \pause
+\ \\
+``The code is very simple, it just replaces the = with a space in the environment entry and interprets it.'' - Stéphane Chazelas
+
+\pause
+\ 
+\begingroup
+\catcode`\?=\active
+\def?#1?{\pause}
+\begin{minted}[escapeinside=||]{bash}
+$ export foo='() { echo Hello! ; }; echo Oh no!'
+$ bash -c ''
+|? ?|Oh no!
+\end{minted}
+\endgroup
+
+\ 
+\begin{center}
+\begin{tabular}{rl}
+2014-09-12: &CVE-2014-6271 is discovered, \\
+&25 years after its introduction!
+\end{tabular}
+\end{center}
+\end{frame}
+
+\section{From vulnerability to exploit \\ \small{Bash can run commands, so what?}}
+
+\begin{frame}
+
+\end{frame}
+
+\end{document}

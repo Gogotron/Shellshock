@@ -1,0 +1,12 @@
+main.pdf
+*.aux
+*.log
+*.out
+*.toc
+*.pyg
+*.pygmented
+*.nav
+*.vrb
+*.snm
+texput.fls
+_minted-main
