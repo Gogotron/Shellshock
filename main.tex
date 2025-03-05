@@ -64,7 +64,7 @@ Hello!
 Function definition in an environment \\
 variable imported by bash:
 \begin{minted}{bash}
-> export foo='() { echo Hello! ; }'
+> export foo='() { echo Hello!; }'
 > bash
 $ foo
 Hello!
@@ -79,12 +79,12 @@ Hello!
 \frametitle{Faulty implementation}
 \begin{center}
 \begin{onlyenv}<1>
-\mintinline{bash}{foo='() { echo Hello! ; }'}
+\mintinline{bash}{foo='() { echo Hello!; }'}
 \end{onlyenv}
 \begin{onlyenv}<2- >
-\mintinline{bash}{foo='() { echo Hello! ; }'}
+\mintinline{bash}{foo='() { echo Hello!; }'}
 $\quad\to\quad$
-\mintinline{bash}{foo () { echo Hello! ; }}
+\mintinline{bash}{foo () { echo Hello!; }}
 \end{onlyenv}
 \end{center}
 
@@ -100,7 +100,7 @@ $\quad\to\quad$
 \catcode`\?=\active
 \def?#1?{\pause}
 \begin{minted}[escapeinside=||]{bash}
-> export foo='() { echo Hello! ; }; echo Oh no!'
+> export foo='() { echo Hello!; }; echo Oh no!'
 |? ?|> bash
 Oh no!
 $
