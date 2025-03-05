@@ -151,6 +151,7 @@ CGI scripts are  used for dynamic websites. Generally, the data from an HTTP req
 
 \begin{center}
 \begin{tikzpicture}
+\useasboundingbox (-3,-2) rectangle (7.5,2.5);
 \node[ellipse, draw] (server) {HTTP Server};
 \node[ellipse, draw] (script) [right=of server] {CGI Script};
 \draw[-latex, thick] (server) to[out=30, in=150] node[above] (req) {HTTP request} (script);
