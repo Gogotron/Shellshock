@@ -2,6 +2,8 @@
 
 \usepackage{minted}
 \usepackage[style=authoryear]{biblatex}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
 
 \addbibresource{main.bib}
 \nocite{*}
@@ -118,6 +120,39 @@ $
 \end{frame}
 
 \section{From bug to exploit \\ \small{Bash can run commands, so what?}}
+
+\begin{frame}[fragile]
+\begin{columns}
+\column{0.7\textwidth}
+If an attacker can remotely:
+\begin{itemize}
+\item manipulate environment variables,
+\item call bash (through \verb|system|, \verb|popen|, running scripts...)
+\end{itemize}
+an attacker has remote command execution.
+\end{columns}
+\end{frame}
+
+\begin{frame}
+\frametitle{CGI: Common Gateway Interface}
+CGI scripts are  used for dynamic websites. Generally, the data from an HTTP request is given to a script, and the script displays a response HTML to be sent back.
+
+\begin{tikzpicture}
+\node (http) {HTTP Request};
+\node (cgi) [right=of http] {CGI};
+\node (html) [right=of cgi] {HTML Response};
+\draw[->] (http) -- (cgi) node [midway] (arr);
+\draw[->] (cgi) -- (html);
+\node<2-> (env) [below=of arr] {environment variables};
+\node<2-> (bash) [below=of cgi] {calls bash};
+\draw<2->[->] (env) -- (arr);
+\draw<2->[->] (bash) -- (cgi);
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}
+\frametitle{Examples}
+\end{frame}
 
 \section*{References}
 
