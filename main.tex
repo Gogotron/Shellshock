@@ -3,7 +3,7 @@
 \usepackage{minted}
 \usepackage[style=authoryear]{biblatex}
 \usepackage{tikz}
-\usetikzlibrary{positioning}
+\usetikzlibrary{shapes, positioning, arrows.meta}
 
 \addbibresource{main.bib}
 \nocite{*}
@@ -137,17 +137,30 @@ an attacker has remote command execution.
 \frametitle{CGI: Common Gateway Interface}
 CGI scripts are  used for dynamic websites. Generally, the data from an HTTP request is given to a script, and the script displays a response HTML to be sent back.
 
+%\begin{tikzpicture}
+%\node (http) {HTTP Request};
+%\node (cgi) [right=of http] {CGI};
+%\node (html) [right=of cgi] {HTML Response};
+%\draw[->] (http) -- (cgi) node [midway] (arr);
+%\draw[->] (cgi) -- (html);
+%\node<2-> (env) [below=of arr] {environment variables};
+%\node<2-> (bash) [below=of cgi] {calls bash};
+%\draw<2->[->] (env) -- (arr);
+%\draw<2->[->] (bash) -- (cgi);
+%\end{tikzpicture}
+
+\begin{center}
 \begin{tikzpicture}
-\node (http) {HTTP Request};
-\node (cgi) [right=of http] {CGI};
-\node (html) [right=of cgi] {HTML Response};
-\draw[->] (http) -- (cgi) node [midway] (arr);
-\draw[->] (cgi) -- (html);
-\node<2-> (env) [below=of arr] {environment variables};
-\node<2-> (bash) [below=of cgi] {calls bash};
-\draw<2->[->] (env) -- (arr);
-\draw<2->[->] (bash) -- (cgi);
+\node[ellipse, draw] (server) {HTTP Server};
+\node[ellipse, draw] (script) [right=of server] {CGI Script};
+\draw[-latex, thick] (server) to[out=30, in=150] node[above] (req) {HTTP request} (script);
+\draw[-latex, thick] (script) to[out=210, in=330] node[below] {HTML reply} (server);
+\node<2-> (bash) [above right=0.5 of script] {calls bash};
+\node<2-> (env) [above left=0.3of req] {uses env variables};
+\draw<2->[-{Straight Barb},draw=red, shorten >=5pt] (bash) -- (script);
+\draw<2->[-{Straight Barb},draw=red] (env) -- (req);
 \end{tikzpicture}
+\end{center}
 \end{frame}
 
 \begin{frame}
