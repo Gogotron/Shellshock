@@ -2,7 +2,7 @@ MAIN=main
 
 all: $(MAIN).pdf
 
-$(MAIN).pdf: $(MAIN).tex logo.pdf
+$(MAIN).pdf: $(MAIN).tex logo.pdf main.bib
 	pdflatex -shell-escape -interaction=batchmode $^
 	biber main
 	pdflatex -shell-escape -interaction=batchmode $^
